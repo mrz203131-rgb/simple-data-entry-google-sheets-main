@@ -1,0 +1,157 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Inventory Entry</title>
+    <style>
+      body {
+        font-family: Arial, sans-serif;
+        max-width: 800px;
+        margin: 2rem auto;
+        padding: 0 1rem;
+      }
+      h1 {
+        text-align: center;
+      }
+      form {
+        display: flex;
+        flex-direction: column;
+        gap: 0.5rem;
+      }
+      label {
+        display: flex;
+        flex-direction: column;
+        font-weight: bold;
+      }
+      input,
+      select,
+      textarea {
+        padding: 0.5rem;
+        font-size: 1rem;
+        margin-top: 0.25rem;
+      }
+      button {
+        margin-top: 1rem;
+        padding: 0.75rem;
+        font-size: 1rem;
+        cursor: pointer;
+      }
+      .alert {
+        padding: 0.75rem;
+        margin-bottom: 1rem;
+        border: 1px solid #ddd;
+        border-left-width: 5px;
+      }
+      .alert-success {
+        background-color: #e6f4ea;
+        border-color: #2ecc71;
+        color: #2ecc71;
+      }
+      .alert-error {
+        background-color: #fcebea;
+        border-color: #e74c3c;
+        color: #e74c3c;
+      }
+    </style>
+  </head>
+  <body>
+    <h1>Optical Store Inventory Entry</h1>
+    <p style="text-align:center; margin-bottom:1rem;">
+      <a href="{{ url_for('upload') }}">📷 Upload invoice photo</a>
+    </p>
+    {% with messages = get_flashed_messages(with_categories=True) %}
+      {% if messages %}
+        {% for category, message in messages %}
+          <div class="alert alert-{{ 'success' if category == 'success' else 'error' }}">{{ message }}</div>
+        {% endfor %}
+      {% endif %}
+    {% endwith %}
+    <form action="{{ url_for('submit') }}" method="post">
+      <!-- Brand Selection -->
+      <label>
+        Brand:
+        <select name="brand" required>
+          <option value="">Select a brand</option>
+          {% for brand in brands %}
+            <option value="{{ brand }}">{{ brand }}</option>
+          {% endfor %}
+        </select>
+      </label>
+      <!-- Date In -->
+      <label>
+        Date In:
+        <input type="date" name="date_in" required>
+      </label>
+      <!-- Model Number -->
+      <label>
+        Model No.:
+        <input type="text" name="model_no" required>
+      </label>
+      <!-- Color Code -->
+      <label>
+        Color Code:
+        <input type="text" name="color_code">
+      </label>
+      <!-- Size -->
+      <label>
+        Size:
+        <input type="text" name="size">
+      </label>
+      <!-- Bridge -->
+      <label>
+        Bridge:
+        <input type="text" name="bridge">
+      </label>
+      <!-- Temple -->
+      <label>
+        Temple:
+        <input type="text" name="temple">
+      </label>
+      <!-- Sunglass -->
+      <label>
+        Sunglass:
+        <select name="sunglass">
+          <option value="">--</option>
+          <option value="Yes">Yes</option>
+          <option value="No">No</option>
+        </select>
+      </label>
+      <!-- Cost -->
+      <label>
+        Cost:
+        <input type="number" name="cost" step="0.01" min="0">
+      </label>
+      <!-- Cost (Taxed) -->
+      <label>
+        Cost (Taxed):
+        <input type="number" name="cost_taxed" step="0.01" min="0">
+      </label>
+      <!-- Sold -->
+      <label>
+        Sold:
+        <select name="sold">
+          <option value="">--</option>
+          <option value="Yes">Yes</option>
+          <option value="No">No</option>
+        </select>
+      </label>
+      <!-- Invoice Number -->
+      <label>
+        Invoice No.:
+        <input type="text" name="invoice_no">
+      </label>
+      <!-- Invoice Date -->
+      <label>
+        Invoice Date:
+        <input type="date" name="invoice_date">
+      </label>
+      <!-- Note -->
+      <label>
+        Note:
+        <textarea name="note" rows="3"></textarea>
+      </label>
+      <button type="submit">Submit</button>
+    </form>
+  </body>
+</html>

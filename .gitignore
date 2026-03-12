@@ -1,0 +1,18 @@
+# Python virtual environment
+venv/
+
+# Byte-compiled / cache files
+__pycache__/
+
+# Environment variables
+.env
+
+# Service account credentials (never commit your secrets)
+service_account.json
+
+# Uploaded invoice images
+uploads/
+
+# Misc editor/OS files
+*.swp
+*.DS_Store
