@@ -40,25 +40,23 @@ from __future__ import annotations
 import os
 from typing import List, Optional
 
+from dotenv import load_dotenv
 from flask import Flask, render_template, request, redirect, url_for, flash, session
 from werkzeug.utils import secure_filename
 import gspread
 from google.oauth2.service_account import Credentials
 
-app = Flask(__name__)
+load_dotenv()
 
-# Configure secret key and upload folder.  The secret key is used
-# for flashing messages and session management.  In production
-# environments you should set SECRET_KEY via an environment variable.
-app.secret_key = os.getenv("SECRET_KEY", "change-me-in-production")
-app.config["UPLOAD_FOLDER"] = UPLOAD_FOLDER
+app = Flask(__name__)
 
 # Load configuration from environment.  You can override these values
 # via environment variables or a .env file if using python-dotenv.
-SPREADSHEET_ID: str = os.getenv("SPREADSHEET_ID", "YOUR_SPREADSHEET_ID_HERE")
+SPREADSHEET_ID: str = os.getenv("SPREADSHEET_ID", "1v9ZTS1DwVzg3vd6kdfdIUgjB0MfUj4XFhDEAJF8qe7Y")
 SERVICE_ACCOUNT_FILE: str = os.getenv(
     "GOOGLE_APPLICATION_CREDENTIALS", "service_account.json"
 )
+
 # Comma-separated list of brand names.  Adjust to match your actual
 # worksheet names.  Spaces inside brand names are preserved.
 BRANDS: List[str] = [brand.strip() for brand in os.getenv(
@@ -70,7 +68,14 @@ BRANDS: List[str] = [brand.strip() for brand in os.getenv(
 # ``uploads`` directory in the project root.  You can override this
 # via the ``UPLOAD_FOLDER`` environment variable.  The folder will
 # be created if it doesn't exist.
-UPLOAD_FOLDER: str = os.getenv("UPLOAD_FOLDER", os.path.join(os.path.dirname(__file__), "uploads"))
+UPLOAD_FOLDER: str = os.getenv(
+    "UPLOAD_FOLDER",
+    os.path.join(os.path.dirname(__file__), "uploads")
+)
+
+# Configure secret key and upload folder.
+app.secret_key = os.getenv("SECRET_KEY", "change-me-in-production")
+app.config["UPLOAD_FOLDER"] = UPLOAD_FOLDER
 
 # Allowed image extensions for invoice uploads.  Only common image
 # formats are supported.  Modify this list if you need additional
